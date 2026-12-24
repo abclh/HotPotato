@@ -44,7 +44,19 @@ HotPotato 只负责**玩法、匹配、房间和玩家状态恢复**，不负责
 3. 用 Java 21 启动 Paper。
 4. 首次启动会生成 `config.yml`、`messages.yml`、`matchmaking.yml`、`stats.yml`。
 
-仓库里只有源码、资源和文档，没有构建脚本。想自己编译的话：用 Java 21 和 Paper API 1.21.11，打包时把 `plugin.yml` 里的 `${version}` 换成 `1.0.0`。
+## 从源码构建与测试
+
+安装 JDK 21 并将 `JAVA_HOME` 指向该 JDK。首次构建需要联网下载 Gradle 和项目依赖，无需单独安装 Gradle 或启动 Paper 服务器。
+
+```sh
+git clone https://github.com/abclh/HotPotato.git
+cd HotPotato
+./gradlew build
+```
+
+Windows PowerShell 下使用 `.\gradlew.bat build`。构建会运行 91 项测试，自动写入插件版本，并生成 `build/libs/HotPotato-1.0.0.jar`。
+
+仅运行测试可执行 `./gradlew test`。打开 `build/reports/tests/test/index.html` 查看测试报告。
 
 ## 第一次开服怎么配
 
