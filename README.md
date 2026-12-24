@@ -13,10 +13,12 @@ Paper 1.21.11 上的“烫手山芋”全局随机匹配小游戏。每局从已
 
 ## 安装
 
-1. 使用 `./gradlew build` 构建。
-2. 将 `build/libs/HotPotato-1.0.0.jar` 放入 Paper 的 `plugins/` 目录。
+1. 从 [GitHub Releases](https://github.com/abclh/HotPotato/releases/tag/v1.0.0) 下载 `HotPotato-1.0.0.jar`。
+2. 将下载的 JAR 放入 Paper 的 `plugins/` 目录。
 3. 使用 Java 21 启动 Paper。
 4. 首次启动会生成 `config.yml`、`messages.yml`、`matchmaking.yml` 和 `stats.yml`。
+
+如需自行编译，请使用 Java 21 和 Paper API 1.21.11，并在打包时将 `plugin.yml` 中的 `${version}` 替换为 `1.0.0`。仓库主分支仅提供源码、资源和文档，不含构建脚本。
 
 ## 工作方式
 
