@@ -1,0 +1,71 @@
+# HotPotato 默认配置。
+# 修改后使用 /hpl reload；正在进行的对局会继续使用开始时的规则。
+
+matchmaking:
+  # 包含首次尝试
+  instance-retry-count: 3
+  instance-retry-delay-seconds: 5
+
+game:
+  damage:
+    protect-environment: true
+    void-action: RETURN_TO_SPAWN
+  transfer:
+    final-seconds: 3
+    final-cooldown-seconds: 0.1
+  # 随机对局自动开始所需的最少人数，至少为 2。
+  minimum-players: 2
+  # 一场随机对局最多允许排队的人数。
+  maximum-players: 8
+  # 达到最少人数后，等待多少秒开始。
+  waiting-countdown-seconds: 15
+  # 每轮烫手山芋的倒计时秒数。
+  round-seconds: 30
+  # 同一位持有者成功传递后的冷却秒数。
+  transfer-cooldown-seconds: 1.0
+  # 传递时攻击者与目标之间允许的最大距离。
+  maximum-transfer-distance: 4.0
+  boundary:
+    check-height: false
+    return-cooldown-seconds: 1
+    # 可选：RETURN_TO_SPAWN（传回出生点）、ELIMINATE（淘汰）、NONE（不处理）。
+    mode: RETURN_TO_SPAWN
+  # 游戏中允许使用的命令根名称，不含开头的斜杠。
+  command-whitelist:
+    - hpl
+
+visual:
+  speed-effect:
+    # 是否给本局玩家临时提供速度效果。
+    enabled: true
+    # 0 为速度 I，1 为速度 II，以此类推。
+    amplifier: 0
+  # 持有者是否头戴 TNT。
+  tnt-helmet: true
+  particles:
+    enabled: true
+    # Paper 粒子枚举名称，例如 FLAME、SMOKE、SOUL_FIRE_FLAME。
+    # DUST、BLOCK等需要额外数据的粒子会回退为 FLAME。
+    type: FLAME
+    amount: 8
+  sounds:
+    countdown:
+      enabled: true
+      sound: BLOCK_NOTE_BLOCK_PLING
+      volume: 1.0
+      pitch: 1.0
+    transfer:
+      enabled: true
+      sound: ENTITY_EXPERIENCE_ORB_PICKUP
+      volume: 1.0
+      pitch: 1.2
+    elimination:
+      enabled: true
+      sound: BLOCK_NOTE_BLOCK_BASS
+      volume: 1.0
+      pitch: 0.7
+    victory:
+      enabled: true
+      sound: ENTITY_PLAYER_LEVELUP
+      volume: 1.0
+      pitch: 1.0

@@ -1,0 +1,19 @@
+name: HotPotato
+version: '${version}'
+main: com.hotpotato.HotPotatoPlugin
+api-version: '1.21'
+author: HotPotato
+description: 独立的 Paper 1.21.11 烫手山芋小游戏
+commands:
+  hpl:
+    description: 烫手山芋小游戏命令
+    usage: /hpl help
+    aliases: [hotpotato]
+    permission: hotpotato.play
+permissions:
+  hotpotato.play:
+    description: 使用烫手山芋玩家命令
+    default: true
+  hotpotato.admin:
+    description: 管理烫手山芋随机对局
+    default: op

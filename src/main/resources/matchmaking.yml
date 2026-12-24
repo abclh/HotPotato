@@ -1,0 +1,10 @@
+# 全局随机地图匹配配置。
+# 请优先使用 /hpl wait、/hpl return、/hpl waittime 和 /hpl map 命令修改。
+# wait-template-world 是等待副本的模板世界；wait-lobby 必须位于该模板中。
+# 每张 maps 下的模板世界会在名单锁定后被随机复制为独立对局副本。
+version: 1
+wait-template-world: null
+wait-lobby: null
+return: null
+second-wait-seconds: 5
+maps: {}
