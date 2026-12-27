@@ -1,10 +1,10 @@
-# HotPotato 1.0.0 公开接口
+# HotPotato 1.0.1 公开接口
 
 核心运行在 Paper 1.21.11 和 Java 21 上。核心 JAR 同时提供 API。本次只提供契约和游戏实现，不包含世界管理实现或经济系统。
 
 ## 编译与加载
 
-调用方使用 Java 21，编译时引用 Paper API 和核心 JAR。例如将核心放到调用方项目的 libs 目录，在 Gradle 中声明 `compileOnly files('libs/HotPotato-1.0.0.jar')`。调用方的 plugin.yml 可声明 `depend: [HotPotato]`。请勿将核心类复制或打包进调用方，否则服务类型可能无法匹配。
+调用方使用 Java 21，编译时引用 Paper API 和核心 JAR。例如将核心放到调用方项目的 libs 目录，在 Gradle 中声明 `compileOnly files('libs/HotPotato-1.0.1.jar')`。调用方的 plugin.yml 可声明 `depend: [HotPotato]`。请勿将核心类复制或打包进调用方，否则服务类型可能无法匹配。
 
 ```java
 import com.hotpotato.api.HotPotatoApi;

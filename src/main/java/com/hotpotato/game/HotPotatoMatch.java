@@ -162,7 +162,7 @@ public final class HotPotatoMatch {
         if (state != ArenaState.WAITING && state != ArenaState.COUNTDOWN) {
             return MatchOutcome.failure("not-startable");
         }
-        if (queue.size() < 2) {
+        if (queue.size() < rules.minimumPlayers()) {
             return MatchOutcome.failure("not-enough");
         }
         return MatchOutcome.success(startGame());

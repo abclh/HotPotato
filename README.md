@@ -2,7 +2,7 @@
 
 一颗随时会炸的土豆，全服随机凑人，人齐了自动开一张随机地图的副本。
 
-Paper 1.21.11 · Java 21 · [MIT 许可证](LICENSE) · [下载 v1.0.0](https://github.com/abclh/HotPotato/releases/tag/v1.0.0) · [接口文档](API.md)
+Paper 1.21.11 · Java 21 · [MIT 许可证](LICENSE) · [下载 v1.0.1](https://github.com/abclh/HotPotato/releases/tag/v1.0.1) · [接口文档](API.md)
 
 ## 这游戏怎么玩
 
@@ -18,9 +18,8 @@ Paper 1.21.11 · Java 21 · [MIT 许可证](LICENSE) · [下载 v1.0.0](https://
 
 ## 安装
 
-运行环境：**Paper 1.21.11** + **Java 21**。地图副本的克隆和删除由注册了 `WorldService` 的世界管理插件负责；没有它时插件能正常加载、能查战绩，但无法加入或开局。
+1. 到 [Releases](https://github.com/abclh/HotPotato/releases/tag/v1.0.1) 下载 `HotPotato-1.0.1.jar`。
 
-1. 到 [Releases](https://github.com/abclh/HotPotato/releases/tag/v1.0.0) 下载 `HotPotato-1.0.0.jar`。
 2. 放进服务器的 `plugins/` 目录。
 3. 用 Java 21 启动 Paper。
 4. 首次启动会生成 `config.yml`、`messages.yml`、`matchmaking.yml`、`stats.yml`。
@@ -35,7 +34,7 @@ cd HotPotato
 ./gradlew build
 ```
 
-Windows PowerShell 下使用 `.\gradlew.bat build`。构建会运行 91 项测试，自动写入插件版本，并生成 `build/libs/HotPotato-1.0.0.jar`。
+Windows PowerShell 下使用 `.\gradlew.bat build`。构建会运行 92 项测试，自动写入插件版本，并生成 `build/libs/HotPotato-1.0.1.jar`。
 
 仅运行测试可执行 `./gradlew test`。打开 `build/reports/tests/test/index.html` 查看测试报告。
 
@@ -119,5 +118,7 @@ Windows PowerShell 下使用 `.\gradlew.bat build`。构建会运行 91 项测�
 调用必须在主线程；在事件回调里直接发起管理操作会抛 `IllegalStateException`，需要的话放到下一 tick。
 
 ## 当前版本
+
+1.0.1：修复强制开局绕过最少人数配置的问题，并补充回归测试。
 
 1.0.0：公开 API、全服随机匹配、两阶段等待、传递与爆炸淘汰、旁观退出、战绩统计和玩家状态恢复。发布时通过了 91 项自动化测试，**还没在真实 Paper 服里联机验证过**，正式拿来开活动前建议自己先跑一局确认。

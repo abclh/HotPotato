@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.hotpotato'
-version = '1.0.0'
+version = '1.0.1'
 
 description = '独立的 Paper 1.21.11 烫手山芋小游戏插件'
 

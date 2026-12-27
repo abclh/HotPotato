@@ -275,6 +275,19 @@ class HotPotatoMatchTest {
         assertEquals(5, match.rules().roundSeconds());
     }
 
+    @Test
+    void forceStartHonorsConfiguredMinimumPlayers() {
+        HotPotatoMatch match = new HotPotatoMatch(new MatchRules(3, 4, 30, 5), FIRST_PLAYER);
+        match.joinLocked(UUID.randomUUID());
+        match.joinLocked(UUID.randomUUID());
+
+        MatchOutcome start = match.forceStart();
+
+        assertFalse(start.success());
+        assertEquals("not-enough", start.reason());
+        assertEquals(ArenaState.WAITING, match.state());
+    }
+
     private static final class FixedRandom implements RandomGenerator {
         private final int value;
 
